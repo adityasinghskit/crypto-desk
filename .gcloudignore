@@ -1,0 +1,11 @@
+# Files Cloud Build does not need (keeps secrets and bulky folders out of the upload)
+.git
+.github
+.venv
+.env
+.env.*
+data/
+memory/
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/

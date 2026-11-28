@@ -1,0 +1,20 @@
+[project]
+name = "crypto-desk"
+version = "0.1.0"
+description = "Autonomous AI crypto traders using MCP, on free CoinGecko market data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents>=0.15.1",
+    "mcp>=1.20,<2",
+    "mcp-server-fetch>=2025.4.7",
+    "flask>=3.1",
+    "gunicorn>=23.0; sys_platform != 'win32'",
+    "google-cloud-firestore>=2.20",
+    "pydantic>=2.10",
+    "python-dotenv>=1.1",
+    "requests>=2.32",
+]
+
+[tool.uv]
+package = false
