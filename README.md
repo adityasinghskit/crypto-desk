@@ -26,7 +26,7 @@ Traders review their own results and may rewrite their strategies over time.
                  └───────────────────────────────┬───────────────────────────────┘
                                                  │ trades, logs
                                                  ▼
- React dashboard ◄── Flask API (api.py) ◄── storage: SQLite (local) / Firestore (GCP)
+ React dashboard ◄── FastAPI   (api.py) ◄── storage: SQLite (local) / Firestore (GCP)
 ```
 
 Rounds alternate between **trading** (finding new opportunities) and **rebalancing** (reviewing holdings).
@@ -41,7 +41,7 @@ so every process shares CoinGecko's free rate limit.
 | `crypto_desk/market.py` | CoinGecko and Fear & Greed client with caching |
 | `crypto_desk/accounts.py` | Paper-trading accounts |
 | `crypto_desk/storage.py` | SQLite or Firestore backend |
-| `crypto_desk/api.py` | Flask API; also serves the built frontend |
+| `crypto_desk/api.py` | FastAPI app; also serves the built frontend |
 | `frontend/` | React + Vite + TypeScript dashboard (uPlot charts) |
 | `deploy/` | GCP setup and deploy scripts |
 
@@ -70,14 +70,14 @@ uv run -m crypto_desk.desk --once --trader Holly # one round for one trader
 uv run -m crypto_desk.reset                      # everyone back to $10,000
 ```
 
-To serve the production build from Flask alone, run `npm run build` in `frontend/`
+To serve the production build from FastAPI alone, run `npm run build` in `frontend/`
 and open http://127.0.0.1:8000.
 
 ## Deploy to Google Cloud
 
 The project runs on GCP as:
 
-- **Cloud Run service** `crypto-desk-web`: gunicorn + Flask, serving the API and the React build.
+- **Cloud Run service** `crypto-desk-web`: uvicorn + FastAPI, serving the API and the React build.
   It scales to zero when nobody is watching.
 - **Cloud Run job** `crypto-desk-trader`: one trading round per execution, from the same image.
 - **Cloud Scheduler** `crypto-desk-hourly`: starts the job every hour.

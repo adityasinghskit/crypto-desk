@@ -1,5 +1,5 @@
-// Client for the Crypto Desk Flask API. Paths are relative: Vite proxies /api in
-// development, and Flask serves this app from the same origin in production.
+// Client for the Crypto Desk FastAPI backend. Paths are relative: Vite proxies /api in
+// development, and FastAPI serves this app from the same origin in production.
 
 export interface TraderInfo {
   name: string;

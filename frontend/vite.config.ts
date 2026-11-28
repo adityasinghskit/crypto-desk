@@ -1,8 +1,8 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// In development the browser talks only to Vite, which proxies /api to Flask on port 8000,
-// so there is no cross-origin request. In production Flask serves the built dist/ itself.
+// In development the browser talks only to Vite, which proxies /api to FastAPI on port 8000,
+// so there is no cross-origin request. In production FastAPI serves the built dist/ itself.
 export default defineConfig({
   plugins: [react()],
   server: {

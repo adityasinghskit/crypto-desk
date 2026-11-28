@@ -4,7 +4,7 @@
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null)}"
 REGION="${REGION:-asia-south1}"           # Cloud Run, Firestore, Scheduler and Artifact Registry
 REPO="${REPO:-crypto-desk}"               # Artifact Registry repository
-SERVICE="${SERVICE:-crypto-desk-web}"     # Cloud Run service: Flask API + React dashboard
+SERVICE="${SERVICE:-crypto-desk-web}"     # Cloud Run service: FastAPI + React dashboard
 JOB="${JOB:-crypto-desk-trader}"          # Cloud Run job: one trading round per execution
 SCHEDULE="${SCHEDULE:-0 * * * *}"         # cron (UTC) for trading rounds: hourly
 SCHEDULER_JOB="${SCHEDULER_JOB:-crypto-desk-hourly}"

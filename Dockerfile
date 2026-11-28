@@ -1,5 +1,5 @@
 # One image for both Cloud Run workloads:
-#   service (default CMD): gunicorn serving the Flask API and the built React app
+#   service (default CMD): uvicorn serving the FastAPI app and the built React app
 #   job: python -m crypto_desk.desk --once   (one trading round, triggered by Cloud Scheduler)
 
 # ---- Build the React frontend ----
@@ -38,4 +38,4 @@ ENV PORT=8080 STORAGE=firestore
 RUN useradd --create-home app && mkdir -p /app/memory && chown app /app/memory
 USER app
 
-CMD exec gunicorn --bind ":${PORT}" --workers 2 --threads 4 --timeout 60 crypto_desk.api:app
+CMD exec uvicorn crypto_desk.api:app --host 0.0.0.0 --port "${PORT}" --workers 2 --proxy-headers --forwarded-allow-ips "*" --timeout-keep-alive 65
