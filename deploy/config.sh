@@ -6,7 +6,7 @@ REGION="${REGION:-asia-south1}"           # Cloud Run, Firestore, Scheduler and 
 REPO="${REPO:-crypto-desk}"               # Artifact Registry repository
 SERVICE="${SERVICE:-crypto-desk-web}"     # Cloud Run service: FastAPI + React dashboard
 JOB="${JOB:-crypto-desk-trader}"          # Cloud Run job: one trading round per execution
-SCHEDULE="${SCHEDULE:-0 * * * *}"         # cron (UTC) for trading rounds: hourly
+SCHEDULE="${SCHEDULE:-0 */3 * * *}"         # cron (UTC) for trading rounds: hourly
 SCHEDULER_JOB="${SCHEDULER_JOB:-crypto-desk-hourly}"
 
 RUNTIME_SA="crypto-desk-runtime@${PROJECT_ID}.iam.gserviceaccount.com"
