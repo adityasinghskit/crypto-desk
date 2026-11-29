@@ -17,6 +17,16 @@ All trading is with paper money: each trader starts with $10,000.
 
 Traders review their own results and may rewrite their strategies over time.
 
+## Screenshots
+
+**At launch:** every trader starts with $10,000 in cash, no holdings and no trades.
+
+![Crypto Desk dashboard at launch](docs/images/dashboard-start.png)
+
+**After 24 hours:** each trader has built positions, traded and rewritten its strategy. Dex leads during an Extreme Fear market.
+
+![Crypto Desk dashboard after 24 hours](docs/images/dashboard-24h.png)
+
 ## How it works
 
 ```
